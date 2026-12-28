@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVerse Premium — Cinema Theatre & Multiplex</title>
+    <meta name="description" content="CineVerse Premium — The luxury cinema experience with VIP lounges, Dolby Atmos, and gourmet dining.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){try{if(localStorage.getItem('cv-dark')==='true'){document.documentElement.classList.add('dark')}if(localStorage.getItem('cv-rtl')==='true'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+</head>
+<body data-auto-init="true">
+<div id="navbar-placeholder"></div>
+<main>
+    <!-- 1. CINEMATIC SPLIT HERO WITH 3D PREVIEW STACK -->
+    <section class="hero-section hero-premium" id="hero-premium">
+        <div class="hero2-bg-fx" aria-hidden="true">
+            <span class="hero2-aurora hero2-aurora--left"></span>
+            <span class="hero2-aurora hero2-aurora--right"></span>
+            <div class="hero2-acoustic-lattice"></div>
+            <canvas class="hero2-particle-canvas" id="hero2-particle-canvas"></canvas>
+            <div class="hero2-cursor-torch"></div>
+        </div>
+        <div class="hero-slide-content">
+            <div class="hero2-split-grid">
+                <div class="hero2-copy">
+                    <span class="hero-badge"><i class="fa-solid fa-crown"></i> Premium Experience</span>
+                    <h1 class="hero-title" style="font-size: clamp(2.35rem, 4.4vw, 3.65rem);">The <span class="text-primary">Ultimate</span> Cinema Experience</h1>
+                    <p class="hero-subtitle" style="max-width: 540px;">Step into a world of luxury cinema with VIP lounges, chef-curated dining, and the most advanced projection technology on the planet.</p>
+                    <div class="hero-actions">
+                        <a href="showtimes.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-ticket"></i> Reserve Your Seat</a>
+                        <a href="about.html" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-play"></i> Virtual Tour</a>
+                    </div>
+                    <div class="hero-glass-cards">
+                        <div class="glass-card fade-up"><i class="fa-solid fa-display"></i><strong>10+ Screens</strong><small>IMAX, Dolby, 4DX</small></div>
+                        <div class="glass-card fade-up"><i class="fa-solid fa-star"></i><strong>4.9 Rating</strong><small>50K+ Reviews</small></div>
+                        <div class="glass-card fade-up"><i class="fa-solid fa-award"></i><strong>Best Multiplex</strong><small>2024 Award</small></div>
+                    </div>
+                </div>
+
+                <div class="hero2-deck-col">
+                    <div class="hero-3d-deck-stage" id="hero-3d-deck" tabindex="0" aria-label="Interactive 3D Movie Preview Stack">
+                        <div class="hero-3d-stack">
+                            <article class="hero-deck-card is-front" data-deck-card="0">
+                                <img src="assets/images/home2-deck-starfall.jpg" alt="Starfall Protocol IMAX Cosmic Observatory Key Art">
+                                <div class="hero-deck-top">
+                                    <span class="format-pill imax">IMAX 4K Laser</span>
+                                    <span class="hero-deck-score"><i class="fa-solid fa-star"></i> 9.4</span>
+                                </div>
+                                <div class="hero-deck-bottom">
+                                    <span class="hero-deck-kicker">Now Screening · Hall 01</span>
+                                    <h3>Starfall Protocol</h3>
+                                    <p>Sci-Fi Epic · 2h 34m · 12-Ch Laser Audio</p>
+                                </div>
+                            </article>
+                            <article class="hero-deck-card is-next" data-deck-card="1">
+                                <img src="assets/images/home2-deck-velvet.jpg" alt="Midnight Velvet Neo-Noir Skyline Key Art">
+                                <div class="hero-deck-top">
+                                    <span class="format-pill dolby">Dolby Atmos</span>
+                                    <span class="hero-deck-score"><i class="fa-solid fa-star"></i> 9.1</span>
+                                </div>
+                                <div class="hero-deck-bottom">
+                                    <span class="hero-deck-kicker">Atelier Suite · Hall 02</span>
+                                    <h3>Midnight Velvet</h3>
+                                    <p>Neo-Noir · 2h 18m · 128-Obj Spatial Sound</p>
+                                </div>
+                            </article>
+                            <article class="hero-deck-card is-back" data-deck-card="2">
+                                <img src="assets/images/home2-deck-solaris.jpg" alt="Solaris Drift Sci-Fi Ocean Horizon Key Art">
+                                <div class="hero-deck-top">
+                                    <span class="format-pill fourdx">4DX Motion</span>
+                                    <span class="hero-deck-score"><i class="fa-solid fa-star"></i> 9.0</span>
+                                </div>
+                                <div class="hero-deck-bottom">
+                                    <span class="hero-deck-kicker">Gala Screening · Hall 03</span>
+                                    <h3>Solaris Drift</h3>
+                                    <p>Adventure · 2h 26m · Motion Seats &amp; FX</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="hero-3d-controls">
+                            <button type="button" class="hero-deck-btn" id="deck-prev-btn" aria-label="Previous Preview"><i class="fa-solid fa-chevron-left"></i></button>
+                            <div class="hero-deck-dots" role="tablist" aria-label="Choose Movie Card">
+                                <button type="button" class="hero-deck-dot is-active" data-deck-dot="0" aria-label="Preview Starfall Protocol" aria-selected="true"></button>
+                                <button type="button" class="hero-deck-dot" data-deck-dot="1" aria-label="Preview Midnight Velvet" aria-selected="false"></button>
+                                <button type="button" class="hero-deck-dot" data-deck-dot="2" aria-label="Preview Solaris Drift" aria-selected="false"></button>
+                            </div>
+                            <button type="button" class="hero-deck-btn" id="deck-next-btn" aria-label="Next Preview"><i class="fa-solid fa-chevron-right"></i></button>
+                            <a href="showtimes.html" class="hero-deck-book-link" id="deck-book-link"><span>Book Film</span> <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. NOW SCREENING SHOWCASE -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-clapperboard"></i> Now Screening</span>
+                <h2 class="section-title">Featured This Week</h2>
+                <p class="section-desc">Hand-picked selections by our curators for the ultimate movie night.</p>
+            </div>
+            <div class="showcase-grid">
+                <div class="showcase-featured fade-up">
+                    <img src="assets/images/home2-galactic-siege.jpg" alt="Featured Movie" loading="lazy">
+                    <div class="showcase-featured-overlay">
+                        <span class="format-pill imax">IMAX 3D</span>
+                        <h3>Galactic Siege</h3>
+                        <p>An interstellar war epic with stunning visual effects and a gripping narrative about humanity's last stand.</p>
+                        <div class="movie-meta"><span class="genre-tag">Sci-Fi</span><span class="genre-tag">War</span><span><i class="fa-solid fa-star"></i> 9.2</span></div>
+                        <a href="showtimes.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Book Now</a>
+                    </div>
+                </div>
+                <div class="showcase-small-grid">
+                    <div class="showcase-small fade-up">
+                        <img src="assets/images/home2-velvet-dreams.jpg" alt="Movie 2" loading="lazy">
+                        <div class="showcase-small-info"><h4>Velvet Dreams</h4><span class="genre-tag">Romance</span></div>
+                    </div>
+                    <div class="showcase-small fade-up">
+                        <img src="assets/images/home2-iron-circuit.jpg" alt="Movie 3" loading="lazy">
+                        <div class="showcase-small-info"><h4>Iron Circuit</h4><span class="genre-tag">Action</span></div>
+                    </div>
+                    <div class="showcase-small fade-up">
+                        <img src="assets/images/home2-lost-canyon.jpg" alt="Movie 4" loading="lazy">
+                        <div class="showcase-small-info"><h4>Lost Canyon</h4><span class="genre-tag">Adventure</span></div>
+                    </div>
+                    <div class="showcase-small fade-up">
+                        <img src="assets/images/home2-neon-nights.jpg" alt="Movie 5" loading="lazy">
+                        <div class="showcase-small-info"><h4>Neon Nights</h4><span class="genre-tag">Thriller</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PREMIUM TIMELINE -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-route"></i> Your Journey</span>
+                <h2 class="section-title">The CineVerse Premium Journey</h2>
+                <p class="section-desc">From arrival to encore, every moment is crafted for your pleasure.</p>
+            </div>
+            <div class="journey-timeline">
+                <div class="journey-step fade-up"><div class="journey-num">01</div><div class="journey-content"><div class="journey-icon"><i class="fa-solid fa-car"></i></div><h3>Arrive in Style</h3><p>Enjoy valet parking and step into our grand lobby with ambient cinema lighting.</p></div></div>
+                <div class="journey-step fade-up"><div class="journey-num">02</div><div class="journey-content"><div class="journey-icon"><i class="fa-solid fa-champagne-glasses"></i></div><h3>VIP Lounge</h3><p>Unwind in our pre-show lounge with craft cocktails, snacks, and curated music.</p></div></div>
+                <div class="journey-step fade-up"><div class="journey-num">03</div><div class="journey-content"><div class="journey-icon"><i class="fa-solid fa-film"></i></div><h3>The Screening</h3><p>Sink into heated leather recliners with 4K laser visuals and Dolby Atmos sound.</p></div></div>
+                <div class="journey-step fade-up"><div class="journey-num">04</div><div class="journey-content"><div class="journey-icon"><i class="fa-solid fa-utensils"></i></div><h3>Dine In-Seat</h3><p>Order chef-crafted meals, desserts, and drinks served straight to your recliner.</p></div></div>
+                <div class="journey-step fade-up"><div class="journey-num">05</div><div class="journey-content"><div class="journey-icon"><i class="fa-solid fa-gift"></i></div><h3>Depart with Perks</h3><p>Earn loyalty points, claim exclusive rewards, and get curated picks next time.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SIGNATURE SCREENING SUITES -->
+    <section class="section" id="signature-suites">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-layer-group"></i> Architecture &amp; Sound</span>
+                <h2 class="section-title">Signature Screening Suites</h2>
+                <p class="section-desc">Explore each acoustically sculpted auditorium engineered for reference-grade projection and comfort.</p>
+            </div>
+            <div class="suites-shell fade-up">
+                <div class="suites-selector-panel">
+                    <div class="suites-tab-list" role="tablist" aria-label="Select Auditorium Suite">
+                        <button type="button" class="suite-tab is-active" role="tab" aria-selected="true"
+                            data-suite="0"
+                            data-img="assets/images/suite-imax-hall.jpg"
+                            data-alt="Grand IMAX Laser Hall tiered luxury cinema seating and curved silver screen"
+                            data-tag="HALL 01 · DUAL 4K LASER"
+                            data-title="Grand IMAX Laser Hall"
+                            data-desc="Our flagship monumental auditorium pairs a 72-foot curved silver canvas and dual 4K laser projection with 12-channel discrete precision sound."
+                            data-spec1-label="Canvas Scale" data-spec1-val="72ft Curved Screen"
+                            data-spec2-label="Sound Architecture" data-spec2-val="12-Ch Precision"
+                            data-spec3-label="Recliner Pitch" data-spec3-val="350 Heated Seats">
+                            <span class="suite-tab-num">01</span>
+                            <span class="suite-tab-text">
+                                <strong>Grand IMAX Laser Hall</strong>
+                                <small>72ft Canvas · Dual 4K Laser · 350 Seats</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right suite-tab-arrow"></i>
+                        </button>
+                        <button type="button" class="suite-tab" role="tab" aria-selected="false"
+                            data-suite="1"
+                            data-img="assets/images/suite-dolby-atelier.jpg"
+                            data-alt="Dolby Vision Atelier boutique auditorium with loveseats and acoustic geometric ribs"
+                            data-tag="HALL 02 · DOLBY VISION"
+                            data-title="Dolby Vision Atelier"
+                            data-desc="Sculpted dark-walnut acoustic geometry surrounds double-wide leather loveseats with 128-object overhead spatial audio moving cleanly around the room."
+                            data-spec1-label="Luminance" data-spec1-val="HDR Dolby Vision"
+                            data-spec2-label="Sound Architecture" data-spec2-val="128-Obj Atmos"
+                            data-spec3-label="Suite Configuration" data-spec3-val="92 Loveseats">
+                            <span class="suite-tab-num">02</span>
+                            <span class="suite-tab-text">
+                                <strong>Dolby Vision Atelier</strong>
+                                <small>HDR Contrast · 128-Ch Atmos · 92 Loungers</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right suite-tab-arrow"></i>
+                        </button>
+                        <button type="button" class="suite-tab" role="tab" aria-selected="false"
+                            data-suite="2"
+                            data-img="assets/images/experience-lounge.jpg"
+                            data-alt="The Velvet VIP Salon luxury lounge with velvet seating and cocktail bar"
+                            data-tag="HALL 03 · PRIVATE SALON"
+                            data-title="The Velvet VIP Salon"
+                            data-desc="An intimate members sanctuary featuring pre-show mixology service, bespoke gourmet table pairings, and direct private corridor entry into the suite."
+                            data-spec1-label="Hospitality" data-spec1-val="Dedicated Bar"
+                            data-spec2-label="Guest Care" data-spec2-val="Seat-Side Butler"
+                            data-spec3-label="Capacity" data-spec3-val="28 Private Suites">
+                            <span class="suite-tab-num">03</span>
+                            <span class="suite-tab-text">
+                                <strong>The Velvet VIP Salon</strong>
+                                <small>Private Bar · Lounge Suites · Butler Service</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right suite-tab-arrow"></i>
+                        </button>
+                    </div>
+                    <div class="suites-detail-footer">
+                        <p id="suite-active-desc">Our flagship monumental auditorium pairs a 72-foot curved silver canvas and dual 4K laser projection with 12-channel discrete precision sound.</p>
+                        <a href="showtimes.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Explore Hall Showtimes</a>
+                    </div>
+                </div>
+                <div class="suites-visual-stage" id="suites-visual-stage">
+                    <div class="suites-media-box">
+                        <img id="suite-stage-img" src="assets/images/suite-imax-hall.jpg" alt="Grand IMAX Laser Hall tiered luxury cinema seating and curved silver screen" loading="lazy">
+                        <span class="suites-stage-tag" id="suite-stage-tag">HALL 01 · DUAL 4K LASER</span>
+                    </div>
+                    <div class="suites-telemetry-bar">
+                        <div class="suite-spec-item">
+                            <span id="suite-spec1-label">Canvas Scale</span>
+                            <strong id="suite-spec1-val">72ft Curved Screen</strong>
+                        </div>
+                        <div class="suite-spec-item">
+                            <span id="suite-spec2-label">Sound Architecture</span>
+                            <strong id="suite-spec2-val">12-Ch Precision</strong>
+                        </div>
+                        <div class="suite-spec-item">
+                            <span id="suite-spec3-label">Recliner Pitch</span>
+                            <strong id="suite-spec3-val">350 Heated Seats</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MEMBERSHIP TIERS -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-id-card"></i> Memberships</span>
+                <h2 class="section-title">Choose Your CineVerse Membership</h2>
+                <p class="section-desc">Unlock exclusive benefits, priority booking, and unlimited rewards.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card fade-up">
+                    <div class="pricing-header"><h3>Silver</h3><div class="pricing-price">$9.99<span>/month</span></div></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 5% off all tickets</li>
+                        <li><i class="fa-solid fa-check"></i> Free birthday ticket</li>
+                        <li><i class="fa-solid fa-check"></i> Earn 1x reward points</li>
+                        <li><i class="fa-solid fa-check"></i> Early access to trailers</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> VIP lounge access</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Priority booking</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-secondary btn-block">Get Silver</a>
+                </div>
+                <div class="pricing-card popular fade-up">
+                    <span class="popular-badge">Most Popular</span>
+                    <div class="pricing-header"><h3>Gold</h3><div class="pricing-price">$19.99<span>/month</span></div></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 15% off all tickets</li>
+                        <li><i class="fa-solid fa-check"></i> Free birthday ticket + popcorn</li>
+                        <li><i class="fa-solid fa-check"></i> Earn 3x reward points</li>
+                        <li><i class="fa-solid fa-check"></i> VIP lounge access</li>
+                        <li><i class="fa-solid fa-check"></i> Priority booking (48h early)</li>
+                        <li><i class="fa-solid fa-check"></i> 1 free IMAX upgrade/month</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-primary btn-block">Get Gold</a>
+                </div>
+                <div class="pricing-card fade-up">
+                    <div class="pricing-header"><h3>Platinum</h3><div class="pricing-price">$39.99<span>/month</span></div></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 25% off all tickets</li>
+                        <li><i class="fa-solid fa-check"></i> 2 free tickets/month</li>
+                        <li><i class="fa-solid fa-check"></i> Earn 5x reward points</li>
+                        <li><i class="fa-solid fa-check"></i> Private screening room access</li>
+                        <li><i class="fa-solid fa-check"></i> Premiere event invitations</li>
+                        <li><i class="fa-solid fa-check"></i> Complimentary valet parking</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-secondary btn-block">Get Platinum</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. DIRECTOR'S PICK -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-trophy"></i> Curated</span>
+                <h2 class="section-title">Director's Pick This Month</h2>
+                <p class="section-desc">Hand-selected by our film curator for the most discerning cinephiles.</p>
+            </div>
+            <div class="directors-pick-grid">
+                <div class="dp-main fade-up">
+                    <img src="assets/images/home2-architects-dream.jpg" alt="Director's main pick" loading="lazy">
+                    <div class="dp-overlay">
+                        <span class="dp-curator-badge"><i class="fa-solid fa-award"></i> Curator's Choice</span>
+                        <h3>The Architect's Dream</h3>
+                        <p>A visually stunning masterpiece exploring the boundaries between reality and imagination through the lens of a renowned architect.</p>
+                        <div class="dp-meta"><span><i class="fa-solid fa-star"></i> 9.4 / 10</span><span>Drama • 2h 22m</span></div>
+                        <a href="showtimes.html" class="btn btn-primary btn-sm">View Showtimes</a>
+                    </div>
+                </div>
+                <div class="dp-side">
+                    <div class="dp-small fade-up">
+                        <img src="assets/images/home2-frozen-meridian.jpg" alt="Pick 2" loading="lazy">
+                        <div class="dp-small-info"><h4>Frozen Meridian</h4><span><i class="fa-solid fa-star"></i> 8.8</span><span>Thriller</span></div>
+                    </div>
+                    <div class="dp-small fade-up">
+                        <img src="assets/images/home2-coral-shores.jpg" alt="Pick 3" loading="lazy">
+                        <div class="dp-small-info"><h4>Coral Shores</h4><span><i class="fa-solid fa-star"></i> 8.5</span><span>Documentary</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TONIGHT'S SCREENING PROGRAMME -->
+    <section class="section section-alt" id="evening-program">
+        <div class="container">
+            <div class="program-head fade-up">
+                <div class="program-head-copy">
+                    <span class="section-badge"><i class="fa-solid fa-clock"></i> Evening Schedule</span>
+                    <h2 class="section-title">Tonight's Screening Programme</h2>
+                </div>
+                <div class="program-filters" role="tablist" aria-label="Filter evening schedule by format">
+                    <button type="button" class="program-filter-btn is-active" data-program-filter="all" role="tab" aria-selected="true">All Formats</button>
+                    <button type="button" class="program-filter-btn" data-program-filter="imax" role="tab" aria-selected="false">Grand IMAX</button>
+                    <button type="button" class="program-filter-btn" data-program-filter="dolby" role="tab" aria-selected="false">Dolby Atelier</button>
+                    <button type="button" class="program-filter-btn" data-program-filter="vip" role="tab" aria-selected="false">VIP Salon</button>
+                </div>
+            </div>
+
+            <div class="program-selection-strip fade-up">
+                <span class="program-count" id="program-count">Showing 4 of 4 tonight</span>
+                <div class="program-selected-info">
+                    <span id="program-selection-text"><i class="fa-solid fa-circle-check"></i> Selected: <strong>Galactic Siege</strong> &middot; 19:30 in Grand IMAX Laser</span>
+                    <a href="showtimes.html" class="program-quick-link">Seat Map <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="program-ledger" id="program-ledger">
+                <div class="program-row fade-up" data-format="imax">
+                    <div class="program-film">
+                        <img src="assets/images/home2-program-galactic.jpg" alt="Galactic Siege orbital scene" loading="lazy">
+                        <div>
+                            <h4>Galactic Siege</h4>
+                            <span>Sci-Fi &middot; 2h 28m &middot; <i class="fa-solid fa-star"></i> 9.2</span>
+                        </div>
+                    </div>
+                    <div class="program-hall">
+                        <span class="program-hall-pill">Hall 01 · Grand IMAX</span>
+                        <small>Row-spaced heated recliners</small>
+                    </div>
+                    <div class="program-times">
+                        <button type="button" class="program-time-btn" data-movie="Galactic Siege" data-time="17:45" data-hall="Grand IMAX Laser">17:45</button>
+                        <button type="button" class="program-time-btn is-selected" data-movie="Galactic Siege" data-time="19:30" data-hall="Grand IMAX Laser">19:30</button>
+                        <button type="button" class="program-time-btn" data-movie="Galactic Siege" data-time="22:15" data-hall="Grand IMAX Laser">22:15</button>
+                    </div>
+                    <a href="showtimes.html" class="btn btn-primary btn-sm program-book-btn">Book Seats</a>
+                </div>
+
+                <div class="program-row fade-up" data-format="dolby">
+                    <div class="program-film">
+                        <img src="assets/images/home2-program-architect.jpg" alt="The Architect's Dream architectural still" loading="lazy">
+                        <div>
+                            <h4>The Architect's Dream</h4>
+                            <span>Drama &middot; 2h 22m &middot; <i class="fa-solid fa-star"></i> 9.4</span>
+                        </div>
+                    </div>
+                    <div class="program-hall">
+                        <span class="program-hall-pill">Hall 02 · Dolby Atelier</span>
+                        <small>128-object Atmos acoustic hall</small>
+                    </div>
+                    <div class="program-times">
+                        <button type="button" class="program-time-btn" data-movie="The Architect's Dream" data-time="18:15" data-hall="Dolby Vision Atelier">18:15</button>
+                        <button type="button" class="program-time-btn" data-movie="The Architect's Dream" data-time="20:45" data-hall="Dolby Vision Atelier">20:45</button>
+                        <button type="button" class="program-time-btn" data-movie="The Architect's Dream" data-time="23:00" data-hall="Dolby Vision Atelier">23:00</button>
+                    </div>
+                    <a href="showtimes.html" class="btn btn-primary btn-sm program-book-btn">Book Seats</a>
+                </div>
+
+                <div class="program-row fade-up" data-format="vip">
+                    <div class="program-film">
+                        <img src="assets/images/home2-program-velvet.jpg" alt="Velvet Dreams rain-lit street scene" loading="lazy">
+                        <div>
+                            <h4>Velvet Dreams</h4>
+                            <span>Romance &middot; 1h 58m &middot; <i class="fa-solid fa-star"></i> 8.6</span>
+                        </div>
+                    </div>
+                    <div class="program-hall">
+                        <span class="program-hall-pill">Hall 03 · Velvet VIP</span>
+                        <small>Complimentary lounge aperitif</small>
+                    </div>
+                    <div class="program-times">
+                        <button type="button" class="program-time-btn" data-movie="Velvet Dreams" data-time="19:00" data-hall="Velvet VIP Salon">19:00</button>
+                        <button type="button" class="program-time-btn" data-movie="Velvet Dreams" data-time="21:15" data-hall="Velvet VIP Salon">21:15</button>
+                        <button type="button" class="program-time-btn" data-movie="Velvet Dreams" data-time="23:10" data-hall="Velvet VIP Salon">23:10</button>
+                    </div>
+                    <a href="showtimes.html" class="btn btn-primary btn-sm program-book-btn">Book Seats</a>
+                </div>
+
+                <div class="program-row fade-up" data-format="dolby">
+                    <div class="program-film">
+                        <img src="assets/images/home2-program-iron.jpg" alt="Iron Circuit tunnel chase scene" loading="lazy">
+                        <div>
+                            <h4>Iron Circuit</h4>
+                            <span>Action &middot; 2h 11m &middot; <i class="fa-solid fa-star"></i> 8.9</span>
+                        </div>
+                    </div>
+                    <div class="program-hall">
+                        <span class="program-hall-pill">Hall 02 · Dolby Atelier</span>
+                        <small>Dual sub-bass rumble array</small>
+                    </div>
+                    <div class="program-times">
+                        <button type="button" class="program-time-btn" data-movie="Iron Circuit" data-time="17:15" data-hall="Dolby Vision Atelier">17:15</button>
+                        <button type="button" class="program-time-btn" data-movie="Iron Circuit" data-time="20:00" data-hall="Dolby Vision Atelier">20:00</button>
+                        <button type="button" class="program-time-btn" data-movie="Iron Circuit" data-time="22:45" data-hall="Dolby Vision Atelier">22:45</button>
+                    </div>
+                    <a href="showtimes.html" class="btn btn-primary btn-sm program-book-btn">Book Seats</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOD & BEVERAGES -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-utensils"></i> Gourmet</span>
+                <h2 class="section-title">Cinema Dining Experience</h2>
+                <p class="section-desc">Chef-crafted meals and artisan snacks delivered to your seat.</p>
+            </div>
+            <div class="food-grid">
+                <div class="food-card fade-up"><img src="assets/images/home2-food-popcorn.jpg" alt="Gourmet Popcorn" loading="lazy"><div class="food-info"><h4>Artisan Popcorn</h4><p>Truffle butter, caramel, cheese, or classic</p><div class="food-footer"><span class="food-price">From $6.99</span><button type="button" class="btn btn-primary btn-sm food-order-btn" onclick="showToast('Artisan Popcorn added to your seat order!', 'success')"><i class="fa-solid fa-bag-shopping"></i> Order</button></div></div></div>
+                <div class="food-card fade-up"><img src="assets/images/home2-food-nachos.jpg" alt="Loaded Nachos" loading="lazy"><div class="food-info"><h4>Loaded Nachos</h4><p>House-made salsa, guacamole, jalapeños</p><div class="food-footer"><span class="food-price">$12.99</span><button type="button" class="btn btn-primary btn-sm food-order-btn" onclick="showToast('Loaded Nachos added to your seat order!', 'success')"><i class="fa-solid fa-bag-shopping"></i> Order</button></div></div></div>
+                <div class="food-card fade-up"><img src="assets/images/home2-food-burgers.jpg" alt="Craft Burgers" loading="lazy"><div class="food-info"><h4>Signature Burgers</h4><p>Wagyu beef, truffle aioli, brioche soft tosted bun</p><div class="food-footer"><span class="food-price">$16.99</span><button type="button" class="btn btn-primary btn-sm food-order-btn" onclick="showToast('Signature Burgers added to your seat order!', 'success')"><i class="fa-solid fa-bag-shopping"></i> Order</button></div></div></div>
+                <div class="food-card fade-up"><img src="assets/images/home2-food-cocktails.jpg" alt="Cocktails" loading="lazy"><div class="food-info"><h4>Craft Cocktails</h4><p>Signature cinema-themed cocktails & mocktails</p><div class="food-footer"><span class="food-price">From $9.99</span><button type="button" class="btn btn-primary btn-sm food-order-btn" onclick="showToast('Craft Cocktails added to your seat order!', 'success')"><i class="fa-solid fa-bag-shopping"></i> Order</button></div></div></div>
+                <div class="food-card fade-up"><img src="assets/images/home2-food-desserts.jpg" alt="Desserts" loading="lazy"><div class="food-info"><h4>Artisan Desserts</h4><p>Molten lava cake, crème brûlée, sundaes</p><div class="food-footer"><span class="food-price">From $7.99</span><button type="button" class="btn btn-primary btn-sm food-order-btn" onclick="showToast('Artisan Desserts added to your seat order!', 'success')"><i class="fa-solid fa-bag-shopping"></i> Order</button></div></div></div>
+                <div class="food-card fade-up"><img src="assets/images/home2-food-combo.jpg" alt="Family Combo" loading="lazy"><div class="food-info"><h4>Family Combo</h4><p>2 large popcorns, 4 drinks, nachos platter</p><div class="food-footer"><span class="food-price">$29.99</span><button type="button" class="btn btn-primary btn-sm food-order-btn" onclick="showToast('Family Combo added to your seat order!', 'success')"><i class="fa-solid fa-bag-shopping"></i> Order</button></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. LIVE EVENTS -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-calendar-star"></i> Events</span>
+                <h2 class="section-title">Upcoming Premieres & Events</h2>
+                <p class="section-desc">Be the first to watch. Exclusive red carpet events and special screenings.</p>
+            </div>
+            <div class="grid-3">
+                <div class="event-card fade-up">
+                    <img src="assets/images/home2-event-premiere.jpg" alt="Premiere Event" loading="lazy">
+                    <div class="event-card-body">
+                        <span class="event-date"><i class="fa-regular fa-calendar"></i> Dec 20, 2026</span>
+                        <h3>Galactic Siege Premiere</h3>
+                        <p>Red carpet premiere with cast Q&A, exclusive merchandise, and complimentary champagne.</p>
+                        <button class="btn btn-primary btn-sm" onclick="showToast('RSVP confirmed! Check your email.', 'success')"><i class="fa-solid fa-check"></i> RSVP Now</button>
+                    </div>
+                </div>
+                <div class="event-card fade-up">
+                    <img src="assets/images/home2-event-marathon.jpg" alt="Marathon Event" loading="lazy">
+                    <div class="event-card-body">
+                        <span class="event-date"><i class="fa-regular fa-calendar"></i> Dec 31, 2026</span>
+                        <h3>New Year's Movie Marathon</h3>
+                        <p>Ring in the new year with 6 back-to-back blockbusters, unlimited snacks, and a midnight celebration.</p>
+                        <button class="btn btn-primary btn-sm" onclick="showToast('RSVP confirmed!', 'success')"><i class="fa-solid fa-check"></i> RSVP Now</button>
+                    </div>
+                </div>
+                <div class="event-card fade-up">
+                    <img src="assets/images/home2-event-carnival.jpg" alt="Kids Event" loading="lazy">
+                    <div class="event-card-body">
+                        <span class="event-date"><i class="fa-regular fa-calendar"></i> Jan 15, 2027</span>
+                        <h3>Kids Cinema Carnival</h3>
+                        <p>A fun-filled weekend with animated features, face painting, games, and character meet-and-greets.</p>
+                        <button class="btn btn-primary btn-sm" onclick="showToast('RSVP confirmed!', 'success')"><i class="fa-solid fa-check"></i> RSVP Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. SOCIAL WALL -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-hashtag"></i> #CineVerse</span>
+                <h2 class="section-title">From Our Community</h2>
+                <p class="section-desc">See what moviegoers are sharing from their CineVerse experiences.</p>
+            </div>
+            <div class="social-grid">
+                <div class="social-card fade-up"><img src="assets/images/home2-social-1.jpg" alt="Social post" loading="lazy"><div class="social-overlay"><i class="fa-brands fa-instagram"></i><span>@moviefan_sarah</span></div></div>
+                <div class="social-card fade-up"><img src="assets/images/home2-social-2.jpg" alt="Social post" loading="lazy"><div class="social-overlay"><i class="fa-brands fa-instagram"></i><span>@cinemabuff</span></div></div>
+                <div class="social-card fade-up"><img src="assets/images/home2-social-3.jpg" alt="Social post" loading="lazy"><div class="social-overlay"><i class="fa-brands fa-instagram"></i><span>@foodie_dave</span></div></div>
+                <div class="social-card fade-up"><img src="assets/images/home2-social-4.jpg" alt="Social post" loading="lazy"><div class="social-overlay"><i class="fa-brands fa-instagram"></i><span>@premiere_night</span></div></div>
+                <div class="social-card fade-up"><img src="assets/images/home2-social-5.jpg" alt="Social post" loading="lazy"><div class="social-overlay"><i class="fa-brands fa-instagram"></i><span>@family_films</span></div></div>
+                <div class="social-card fade-up"><img src="assets/images/home2-social-6.jpg" alt="Social post" loading="lazy"><div class="social-overlay"><i class="fa-brands fa-instagram"></i><span>@imax_lover</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. GIFT CARDS & CORPORATE -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="split-section">
+                <div class="split-card slide-left">
+                    <img src="assets/images/home2-gift-cards.jpg" alt="Gift Cards" loading="lazy">
+                    <div class="split-card-body">
+                        <h3><i class="fa-solid fa-gift"></i> CineVerse Gift Cards</h3>
+                        <p>Give the gift of cinema. Available in $25, $50, and $100 denominations. Redeemable for tickets, food, and merchandise.</p>
+                        <a href="coming-soon.html" class="btn btn-primary btn-sm">Buy Gift Card</a>
+                    </div>
+                </div>
+                <div class="split-card slide-right">
+                    <img src="assets/images/home2-corporate-bookings.jpg" alt="Corporate Bookings" loading="lazy">
+                    <div class="split-card-body">
+                        <h3><i class="fa-solid fa-building"></i> Corporate Bookings</h3>
+                        <p>Host your team events, client meetings, or celebrations in our private screening rooms. Custom packages available.</p>
+                        <a href="contact.html" class="btn btn-primary btn-sm">Get a Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. PRIVATE & VIP EXPERIENCE CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="vip-cta-banner vip-cta-split fade-up">
+                <div class="vip-cta-glow"></div>
+                <div class="vip-cta-media">
+                    <img src="assets/images/vip-cta-screening.jpg" alt="Private VIP cinema lounge suite with leather recliners and ambient violet lighting" loading="lazy">
+                </div>
+                <div class="vip-cta-content">
+                    <span class="vip-cta-badge"><i class="fa-solid fa-crown"></i> Private &amp; VIP Screenings</span>
+                    <h2 class="vip-cta-title">Make Your Next Movie Night Unforgettable</h2>
+                    <p class="vip-cta-desc">Reserve luxury IMAX, Dolby Atmos, or 4DX seats in seconds — or book an entire private auditorium with curated dining for your celebration.</p>
+                    <div class="vip-cta-actions">
+                        <a href="showtimes.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-ticket"></i> Book Tickets Now</a>
+                        <a href="contact.html" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-champagne-glasses"></i> Book Private Screen</a>
+                    </div>
+                    <div class="vip-cta-highlights">
+                        <span><i class="fa-solid fa-couch"></i> Heated Leather Recliners</span>
+                        <span><i class="fa-solid fa-utensils"></i> In-Seat Gourmet Service</span>
+                        <span><i class="fa-solid fa-users"></i> Private Halls for 20–300 Guests</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initComponents();
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+        document.querySelectorAll('.social-card').forEach(card => {
+            let rafId = null;
+
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('is-tilting');
+            });
+
+            card.addEventListener('mousemove', (e) => {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width;
+                    const py = (e.clientY - rect.top) / rect.height;
+                    const nx = px - 0.5;
+                    const ny = py - 0.5;
+
+                    card.style.setProperty('--rx', `${(-ny * 16).toFixed(2)}deg`);
+                    card.style.setProperty('--ry', `${(nx * 16).toFixed(2)}deg`);
+                    card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+                    card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+                    card.style.setProperty('--px', `${(-nx * 16).toFixed(2)}px`);
+                    card.style.setProperty('--py', `${(-ny * 16).toFixed(2)}px`);
+                });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (rafId) cancelAnimationFrame(rafId);
+                card.classList.remove('is-tilting');
+                card.style.removeProperty('--rx');
+                card.style.removeProperty('--ry');
+                card.style.removeProperty('--gx');
+                card.style.removeProperty('--gy');
+                card.style.removeProperty('--px');
+                card.style.removeProperty('--py');
+            });
+        });
+    }
+});
+</script>
+</body>
+</html>
